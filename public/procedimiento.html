@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas — Campeonato de Drift</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: white; margin: 0; }
+        nav { background: #2a2a2a; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: white; text-decoration: none; margin-left: 1rem; }
+        nav a:hover { color: #e74c3c; }
+        .container { padding: 2rem; max-width: 600px; }
+        h1 { color: #e74c3c; }
+        p.descripcion { color: #aaa; }
+        button { padding: 0.75rem 2rem; background: #e74c3c; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
+        button:hover { background: #c0392b; }
+        .card { background: #2a2a2a; padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem; }
+        .label { color: #e74c3c; font-weight: bold; }
+        .podio { margin-top: 1rem; }
+        .podio-item { padding: 0.5rem 0; border-bottom: 1px solid #333; }
+        #resultado { display: none; }
+        #error { color: #e74c3c; margin-top: 1rem; display: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span>🏎 Drift Championship</span>
+        <div>
+            <a href="/items.html">Competidores</a>
+            <a href="/procedimiento.html">Estadísticas</a>
+            <a href="/cerrar-sesion">Cerrar sesión</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Estadísticas del Campeonato</h1>
+        <p class="descripcion">
+            Este procedimiento calcula en tiempo real las estadísticas del campeonato: 
+            el líder actual, el puntaje promedio de todos los competidores y el podio 
+            con los 3 primeros clasificados.
+        </p>
+        <button onclick="cargarEstadisticas()">Calcular estadísticas</button>
+        <p id="error"></p>
+        <div id="resultado">
+            <div class="card">
+                <div><span class="label">🥇 Líder:</span> <span id="lider"></span></div>
+                <div style="margin-top:0.75rem"><span class="label">📊 Puntaje promedio:</span> <span id="promedio"></span> pts</div>
+                <div class="podio">
+                    <p class="label">🏆 Podio:</p>
+                    <div id="podio"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        async function cargarEstadisticas() {
+            const respuesta = await fetch('/estadisticas')
+
+            // Si no está autenticado, redirige al login
+            if (respuesta.status === 401) {
+                window.location.href = '/login.html'
+                return
+            }
+
+            const datos = await respuesta.json()
+
+            if (datos.status === 'error') {
+                document.getElementById('error').textContent = datos.mensaje
+                document.getElementById('error').style.display = 'block'
+                return
+            }
+
+            const { lider, puntaje_promedio, podio } = datos.data
+
+            document.getElementById('lider').textContent = `${lider.nombre} (${lider.puntaje} pts)`
+            document.getElementById('promedio').textContent = puntaje_promedio
+
+            const medallas = ['🥇', '🥈', '🥉']
+            document.getElementById('podio').innerHTML = podio.map((c, i) => `
+                <div class="podio-item">${medallas[i]} ${c.nombre} — ${c.puntaje} pts</div>
+            `).join('')
+
+            document.getElementById('resultado').style.display = 'block'
+        }
+    </script>
+</body>
+</html>

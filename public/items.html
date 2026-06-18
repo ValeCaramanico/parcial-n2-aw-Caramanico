@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competidores — Campeonato de Drift</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: white; margin: 0; }
+        nav { background: #2a2a2a; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: white; text-decoration: none; margin-left: 1rem; }
+        nav a:hover { color: #e74c3c; }
+        .container { padding: 2rem; }
+        h1 { color: #e74c3c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th { background: #e74c3c; padding: 0.75rem; text-align: left; }
+        td { padding: 0.75rem; border-bottom: 1px solid #333; }
+        tr:hover { background: #2a2a2a; }
+        a.ver { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span>🏎 Drift Championship</span>
+        <div>
+            <a href="/items.html">Competidores</a>
+            <a href="/procedimiento.html">Estadísticas</a>
+            <a href="/cerrar-sesion">Cerrar sesión</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Competidores</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Auto</th>
+                    <th>Puntaje</th>
+                    <th>Rondas ganadas</th>
+                    <th>Ver</th>
+                </tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
+    </div>
+    <script>
+        async function cargarCompetidores() {
+            const respuesta = await fetch('/api/competidores')
+
+            // Si no está autenticado, redirige al login
+            if (respuesta.status === 401) {
+                window.location.href = '/login.html'
+                return
+            }
+
+            const datos = await respuesta.json()
+            const tabla = document.getElementById('tabla')
+
+            datos.data.forEach(c => {
+                tabla.innerHTML += `
+                    <tr>
+                        <td>${c.nombre}</td>
+                        <td>${c.edad}</td>
+                        <td>${c.auto}</td>
+                        <td>${c.puntaje}</td>
+                        <td>${c.rondas_ganadas}</td>
+                        <td><a class="ver" href="/item.html?id=${c.id}">Ver</a></td>
+                    </tr>
+                `
+            })
+        }
+
+        cargarCompetidores()
+    </script>
+</body>
+</html>

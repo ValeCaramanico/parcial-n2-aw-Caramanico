@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Valentina Caramanico",
+    "edad": 21,
+    "auto": "BMW E36 325",
+    "puntaje": 185,
+    "rondas_ganadas": 3
+  },
+  {
+    "id": 2,
+    "nombre": "Christian Caramanico",
+    "edad": 54,
+    "auto": "BMW E 36 328",
+    "puntaje": 210,
+    "rondas_ganadas": 4
+  },
+  {
+    "id": 3,
+    "nombre": "Paulina Caramanico",
+    "edad": 18,
+    "auto": "BMW E36 325",
+    "puntaje": 165,
+    "rondas_ganadas": 2
+  },
+  {
+    "id": 4,
+    "nombre": "Felipe Barba",
+    "edad": 22,
+    "auto": "BMW E36 325",
+    "puntaje": 230,
+    "rondas_ganadas": 5
+  },
+  {
+    "id": 5,
+    "nombre": "Bruno Barba",
+    "edad": 20,
+    "auto": "BMW E36",
+    "puntaje": 150,
+    "rondas_ganadas": 2
+  },
+  {
+    "id": 6,
+    "nombre": "Martin Aguirre",
+    "edad": 55,
+    "auto": "BMW E36 325",
+    "puntaje": 195,
+    "rondas_ganadas": 3
+  },
+  {
+    "id": 7,
+    "nombre": "Gustavo Rodriguez",
+    "edad": 43,
+    "auto": "BMW E35 325",
+    "puntaje": 140,
+    "rondas_ganadas": 1
+  },
+  {
+    "id": 8,
+    "nombre": "Daniel Roteda",
+    "edad": 40,
+    "auto": "BMW E36 325",
+    "puntaje": 175,
+    "rondas_ganadas": 2
+  },
+  {
+    "id": 9,
+    "nombre": "Mateo Llorens",
+    "edad": 21,
+    "auto": "BMW E36 325",
+    "puntaje": 220,
+    "rondas_ganadas": 4
+  },
+  {
+    "id": 10,
+    "nombre": "Luciano Castro",
+    "edad": 35,
+    "auto": "BMW E36 325",
+    "puntaje": 160,
+    "rondas_ganadas": 2
+  }
+]

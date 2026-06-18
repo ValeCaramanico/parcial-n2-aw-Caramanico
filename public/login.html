@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Campeonato de Drift</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #2a2a2a; padding: 2rem; border-radius: 10px; width: 300px; }
+        h1 { text-align: center; color: #e74c3c; }
+        input { width: 100%; padding: 0.75rem; margin: 0.5rem 0; border: none; border-radius: 5px; font-size: 1rem; box-sizing: border-box; }
+        button { width: 100%; padding: 0.75rem; background: #e74c3c; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
+        button:hover { background: #c0392b; }
+        #mensaje { text-align: center; margin-top: 1rem; color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🏎 Drift Championship</h1>
+        <input type="text" id="username" placeholder="Usuario">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button onclick="login()">Ingresar</button>
+        <p id="mensaje"></p>
+    </div>
+    <script>
+        async function login() {
+            const username = document.getElementById('username').value
+            const password = document.getElementById('password').value
+
+            const respuesta = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+
+            const datos = await respuesta.json()
+
+            if (respuesta.ok) {
+                // Si el login fue exitoso, redirigimos a la página de items
+                window.location.href = '/items.html'
+            } else {
+                document.getElementById('mensaje').textContent = datos.mensaje
+            }
+        }
+    </script>
+</body>
+</html>

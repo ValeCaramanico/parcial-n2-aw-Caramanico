@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competidor — Campeonato de Drift</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: white; margin: 0; }
+        nav { background: #2a2a2a; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: white; text-decoration: none; margin-left: 1rem; }
+        nav a:hover { color: #e74c3c; }
+        .container { padding: 2rem; max-width: 500px; }
+        h1 { color: #e74c3c; }
+        .card { background: #2a2a2a; padding: 1.5rem; border-radius: 10px; margin-top: 1rem; }
+        .campo { margin: 0.75rem 0; }
+        .label { color: #e74c3c; font-weight: bold; }
+        a.volver { color: #e74c3c; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span>🏎 Drift Championship</span>
+        <div>
+            <a href="/items.html">Competidores</a>
+            <a href="/procedimiento.html">Estadísticas</a>
+            <a href="/cerrar-sesion">Cerrar sesión</a>
+        </div>
+    </nav>
+    <div class="container">
+        <a class="volver" href="/items.html">← Volver</a>
+        <div class="card" id="competidor"></div>
+    </div>
+    <script>
+        async function cargarCompetidor() {
+            // Obtenemos el ID desde el query string de la URL (?id=1)
+            const params = new URLSearchParams(window.location.search)
+            const id = params.get('id')
+
+            const respuesta = await fetch(`/api/competidores/${id}`)
+
+            // Si no está autenticado, redirige al login
+            if (respuesta.status === 401) {
+                window.location.href = '/login.html'
+                return
+            }
+
+            const datos = await respuesta.json()
+
+            if (datos.status === 'error') {
+                document.getElementById('competidor').innerHTML = `<p>${datos.mensaje}</p>`
+                return
+            }
+
+            const c = datos.data
+            document.getElementById('competidor').innerHTML = `
+                <h1>${c.nombre}</h1>
+                <div class="campo"><span class="label">Edad:</span> ${c.edad} años</div>
+                <div class="campo"><span class="label">Auto:</span> ${c.auto}</div>
+                <div class="campo"><span class="label">Puntaje:</span> ${c.puntaje} pts</div>
+                <div class="campo"><span class="label">Rondas ganadas:</span> ${c.rondas_ganadas}</div>
+            `
+        }
+
+        cargarCompetidor()
+    </script>
+</body>
+</html>
